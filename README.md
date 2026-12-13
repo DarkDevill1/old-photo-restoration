@@ -1,6 +1,6 @@
-# 🖼️ ترميم الصور القديمة — Old Photo Restoration
+# 🖼️ Old Photo Restoration
 
-**رجّع ذكرياتك للحياة** — restore faded family photos entirely in your browser.
+**Bring your memories back to life** — restore faded family photos entirely in your browser.
 No uploads, no account, no server: every pixel is processed on your device.
 
 ## ✨ Features
