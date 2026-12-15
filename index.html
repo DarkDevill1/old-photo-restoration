@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <link rel="icon" href="data:,"/>
-<title>ترميم الصور القديمة — رجّع ذكرياتك للحياة</title>
+<title>Old Photo Restoration — Bring Your Memories Back to Life</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#faf7f2; --bg2:#f3ede3; --card:#ffffff; --card2:#fffaf2;
@@ -29,7 +29,7 @@ a{color:inherit}
 /* Hero */
 .hero{padding:28px 0 10px;text-align:center}
 .badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent2);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}
-.hero h1{font-family:'Amiri',serif;font-size:clamp(36px,6vw,58px);line-height:1.1;margin:16px 0 10px;font-weight:700}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(36px,6vw,58px);line-height:1.1;margin:16px 0 10px;font-weight:700}
 .hero h1 span{color:var(--accent)}
 .hero p{max-width:640px;margin:0 auto;color:var(--muted);font-size:17px}
 .hero-stats{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:18px}
@@ -77,7 +77,7 @@ a{color:inherit}
 input[type=range].slider{width:100%;accent-color:var(--accent);height:36px;cursor:pointer}
 .hint{font-size:12px;color:var(--muted);margin-top:-4px}
 .preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
-.preset{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px;text-align:right;cursor:pointer}
+.preset{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px;text-align:left;cursor:pointer}
 .preset.active{border-color:var(--accent);background:var(--accent-soft)}
 .preset b{display:block;font-size:14px}
 .preset span{font-size:12px;color:var(--muted)}
@@ -106,7 +106,7 @@ input[type=range].slider{width:100%;accent-color:var(--accent);height:36px;curso
 @media(max-width:640px){.pricing{grid-template-columns:1fr}}
 .price{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
 .price.pop{border:2px solid var(--accent);position:relative}
-.price.pop::before{content:"الأكثر اختيارًا";position:absolute;top:-12px;right:18px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.price.pop::before{content:"Most chosen";position:absolute;top:-12px;right:18px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
 .price h3{margin:0}.price .amount{font-size:34px;font-weight:900;margin:8px 0}.price .amount small{font-size:14px;color:var(--muted);font-weight:400}
 .price ul{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;font-size:14px}
 .price li::before{content:"✓ ";color:var(--green);font-weight:900}
@@ -124,151 +124,151 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 36px}
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="badge">✦ مدعوم بتقنيات Computer Vision — يشتغل على جهازك مباشرة</div>
-    <h1>صور أهلك القديمة<br/>تستاهل ترجع <span>تعيش تاني</span></h1>
-    <p>ارفع أي صورة باهتة أو أبيض وأسود أو مخدوشة، وخلال ثواني هتلاقيها أوضح وأنضف وملوّنة — من غير ما ترفعها على سيرفر، كل الشغل بيحصل على موبايلك نفسه.</p>
+    <div class="badge">✦ Powered by computer vision — runs right on your device</div>
+    <h1>Your family's old photos<br/>deserve to <span>live again</span></h1>
+    <p>Upload any faded, black-and-white or scratched photo and in seconds it comes back clearer, cleaner and in colour — with no upload to a server. All the work happens on your own phone.</p>
     <div class="hero-stats">
-      <div><b>4 أدوات</b><span>ترميم + تلوين + توضيح + إصلاح</span></div>
-      <div><b>أقل من 5 ثواني</b><span>لكل صورة</span></div>
-      <div><b>100% خصوصية</b><span>الصورة لا تغادر جهازك</span></div>
+      <div><b>4 tools</b><span>Restore + colour + sharpen + fix</span></div>
+      <div><b>Under 5 seconds</b><span>per photo</span></div>
+      <div><b>100% private</b><span>Your photo never leaves your device</span></div>
     </div>
   </header>
 
   <!-- STUDIO -->
   <section class="studio" id="studio">
     <div class="studio-head">
-      <div><h2>🎞️ استوديو الترميم</h2><p>جرّب بصورة تجريبية أو ارفع صورتك على طول</p></div>
+      <div><h2>🎞️ Restoration studio</h2><p>Try the sample photo, or upload your own right away</p></div>
       <div class="pills">
-        <button class="pill active" data-mode="auto">ترميم تلقائي</button>
-        <button class="pill" data-mode="color">تلوين فقط</button>
-        <button class="pill" data-mode="bw">أبيض وأسود نقي</button>
+        <button class="pill active" data-mode="auto">Auto restore</button>
+        <button class="pill" data-mode="color">Colour only</button>
+        <button class="pill" data-mode="bw">Pure black &amp; white</button>
       </div>
     </div>
 
     <div class="drop" id="dropZone">
       <div class="drop-icon">🖼️</div>
-      <h3>اسحب صورتك هنا أو اختارها من جهازك</h3>
-      <p>JPG أو PNG أو WEBP — صور عائلية، بورتريه، صور أفراح قديمة، أي صورة عندك</p>
+      <h3>Drag your photo here, or pick it from your device</h3>
+      <p>JPG, PNG or WEBP — family photos, portraits, old wedding pictures, any photo you have</p>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-        <label class="btn btn-primary" for="fileInput" style="cursor:pointer">📂 اختار صورة</label>
-        <button class="btn btn-ghost" id="tryDemoBtn">جرّب بالصورة التجريبية</button>
+        <label class="btn btn-primary" for="fileInput" style="cursor:pointer">📂 Choose a photo</label>
+        <button class="btn btn-ghost" id="tryDemoBtn">Try the sample photo</button>
       </div>
       <input type="file" id="fileInput" accept="image/*" hidden>
-      <p style="margin-top:14px;font-size:12px">🔒 صورتك بتتعالج على جهازك فقط — لا تُرفع ولا تُحفظ في أي مكان</p>
+      <p style="margin-top:14px;font-size:12px">🔒 Your photo is processed on your device only — never uploaded, never stored anywhere</p>
     </div>
 
     <div class="editor" id="editor">
       <div class="canvas-area">
         <div class="compare" id="compareBox">
           <canvas id="beforeCanvas"></canvas>
-          <span class="label label-before">قبل</span>
+          <span class="label label-before">Before</span>
           <div class="after-wrap" id="afterWrap">
             <canvas id="afterCanvas"></canvas>
           </div>
-          <span class="label label-after">بعد الترميم</span>
+          <span class="label label-after">After restoration</span>
           <div class="divider" id="divider"><div class="divider-handle">↔</div></div>
-          <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="مقارنة قبل وبعد">
+          <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="Before and after comparison">
         </div>
         <div class="canvas-actions">
-          <button class="btn btn-green" id="downloadBtn">⬇️ حمّل الصورة المُرممة</button>
-          <button class="btn btn-dark" id="autoBtn">✨ ترميم تلقائي كامل</button>
-          <button class="btn btn-ghost" id="newPhotoBtn">صورة جديدة</button>
+          <button class="btn btn-green" id="downloadBtn">⬇️ Download the restored photo</button>
+          <button class="btn btn-dark" id="autoBtn">✨ Full auto restore</button>
+          <button class="btn btn-ghost" id="newPhotoBtn">New photo</button>
         </div>
-        <p class="hint" style="margin-top:10px;text-align:center">اسحب المؤشر اللي في النص عشان تقارن قبل وبعد • التحميل بيطلع الصورة بجودتها الكاملة</p>
+        <p class="hint" style="margin-top:10px;text-align:center">Drag the slider in the middle to compare before and after • Downloads give you the photo at full quality</p>
       </div>
 
       <aside class="controls">
-        <div class="progress" id="progressBox">⏳ جاري الترميم… بنظّف الخدوش ونلوّن ونوضّح</div>
+        <div class="progress" id="progressBox">⏳ Restoring… cleaning scratches, adding colour and sharpening</div>
         <div class="file-info" id="fileInfo"><span>📄</span><span id="fileInfoText" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><span id="fileSize"></span></div>
 
         <div class="preset-grid">
-          <button class="preset active" data-preset="full"><b>✨ ترميم كامل</b><span>بهتان + خدوش + تلوين</span></button>
-          <button class="preset" data-preset="color"><b>🎨 تلوين</b><span>للأبيض والأسود والسيبيا</span></button>
-          <button class="preset" data-preset="sharp"><b>🔍 توضيح الوجوه</b><span>حدة وتفاصيل أكتر</span></button>
-          <button class="preset" data-preset="fade"><b>☀️ إصلاح البهتان</b><span>إضاءة وتباين بس</span></button>
+          <button class="preset active" data-preset="full"><b>✨ Full restore</b><span>Fading + scratches + colour</span></button>
+          <button class="preset" data-preset="color"><b>🎨 Colour</b><span>For black-and-white and sepia</span></button>
+          <button class="preset" data-preset="sharp"><b>🔍 Face clarity</b><span>More sharpness and detail</span></button>
+          <button class="preset" data-preset="fade"><b>☀️ Fix fading</b><span>Brightness and contrast only</span></button>
         </div>
 
         <div class="control-group">
-          <label>التلوين الذكي <span id="vColor">65%</span></label>
+          <label>Smart colouring <span id="vColor">65%</span></label>
           <input type="range" class="slider" id="sColor" min="0" max="100" value="65">
-          <p class="hint">بيحوّل الأبيض والأسود والسيبيا لألوان طبيعية دافية</p>
+          <p class="hint">Turns black-and-white and sepia into natural, warm colours</p>
         </div>
         <div class="control-group">
-          <label>إزالة الخدوش والضوضاء <span id="vDenoise">55%</span></label>
+          <label>Scratch and noise removal <span id="vDenoise">55%</span></label>
           <input type="range" class="slider" id="sDenoise" min="0" max="100" value="55">
         </div>
         <div class="control-group">
-          <label>الوضوح والحدة <span id="vSharp">60%</span></label>
+          <label>Clarity and sharpness <span id="vSharp">60%</span></label>
           <input type="range" class="slider" id="sSharp" min="0" max="100" value="60">
         </div>
         <div class="control-group">
-          <label>التباين <span id="vContrast">25%</span></label>
+          <label>Contrast <span id="vContrast">25%</span></label>
           <input type="range" class="slider" id="sContrast" min="-50" max="80" value="25">
         </div>
         <div class="control-group">
-          <label>الإضاءة <span id="vBright">8%</span></label>
+          <label>Brightness <span id="vBright">8%</span></label>
           <input type="range" class="slider" id="sBright" min="-40" max="50" value="8">
         </div>
         <div class="control-group">
-          <label>تشبّع الألوان <span id="vSat">30%</span></label>
+          <label>Colour saturation <span id="vSat">30%</span></label>
           <input type="range" class="slider" id="sSat" min="-100" max="100" value="30">
         </div>
 
-        <button class="btn btn-primary" id="applyBtn" style="width:100%">تطبيق التعديلات</button>
-        <button class="btn btn-ghost" id="resetBtn" style="width:100%;margin-top:8px">رجوع للإعدادات الأصلية</button>
+        <button class="btn btn-primary" id="applyBtn" style="width:100%">Apply changes</button>
+        <button class="btn btn-ghost" id="resetBtn" style="width:100%;margin-top:8px">Back to default settings</button>
       </aside>
     </div>
   </section>
 
   <div class="steps">
-    <div class="step"><div class="step-num">1</div><h3>ارفع الصورة</h3><p>من موبايلك أو الكمبيوتر — صورة واحدة أو جرّب واحدة ورا التانية.</p></div>
-    <div class="step"><div class="step-num">2</div><h3>الترميم بيحصل لوحده</h3><p>بنصلّح البهتان، نمسح الخدوش، نوضّح الوجوه، ونلوّن لو الصورة أبيض وأسود.</p></div>
-    <div class="step"><div class="step-num">3</div><h3>قارن وحمّل وشارك</h3><p>اسحب مؤشر المقارنة، عدّل بنفسك لو حابب، وحمّل النتيجة بجودة كاملة.</p></div>
+    <div class="step"><div class="step-num">1</div><h3>Upload the photo</h3><p>From your phone or computer — one photo, or try one after another.</p></div>
+    <div class="step"><div class="step-num">2</div><h3>The restoration happens on its own</h3><p>We fix the fading, clear the scratches, sharpen the faces, and add colour if the photo is black and white.</p></div>
+    <div class="step"><div class="step-num">3</div><h3>Compare, download and share</h3><p>Drag the comparison slider, adjust it yourself if you like, and download the result at full quality.</p></div>
   </div>
 
   <section class="demo">
-    <img src="assets/demo.webp" alt="صورة عائلية قديمة بالأبيض والأسود جاهزة للترميم والتلوين">
+    <img src="assets/demo.webp" alt="Old black-and-white family photo ready for restoration and colouring">
     <div>
-      <h2>عندك ألبوم كامل في الدرج؟</h2>
-      <p>معظم العائلات عندها عشرات الصور الباهتة من السبعينات والتمانينات. الصورة الواحدة بتاخد ثواني هنا — ابدأ بأهم صورة عندك، صورة جدك وجدتك أو فرح والديك، وشوف الفرق بنفسك قبل ما تقرر.</p>
-      <button class="btn btn-dark" onclick="document.getElementById('studio').scrollIntoView({behavior:'smooth'});document.getElementById('tryDemoBtn').click()">ابدأ بصورتك التجريبية دي ↑</button>
+      <h2>Got a whole album in a drawer?</h2>
+      <p>Most families have dozens of faded photos from the seventies and eighties. One photo takes seconds here — start with the one that matters most, your grandparents' photo or your parents' wedding, and see the difference for yourself before you decide.</p>
+      <button class="btn btn-dark" onclick="document.getElementById('studio').scrollIntoView({behavior:'smooth'});document.getElementById('tryDemoBtn').click()">Start with this sample photo ↑</button>
     </div>
   </section>
 
-  <h2 class="section-title">إيه اللي بيتصلّح بالظبط؟</h2>
-  <p class="section-sub">أربع مشاكل بتبوّظ كل صورة قديمة — وكل واحدة ليها أداة</p>
+  <h2 class="section-title">What exactly gets fixed?</h2>
+  <p class="section-sub">Four problems that ruin every old photo — and each one has its own tool</p>
   <div class="features">
-    <div class="feat"><div class="ic">🎨</div><h3>تلوين طبيعي</h3><p>الأبيض والأسود والسيبيا بيتحولوا لألوان دافية قريبة من الحقيقة، مع درجات بشرة طبيعية.</p></div>
-    <div class="feat"><div class="ic">🧹</div><h3>إزالة الخدوش والغبار</h3><p>تنعيم ذكي بيقلل النقط والخدوش والتشويش من غير ما يمسح ملامح الوجوه.</p></div>
-    <div class="feat"><div class="ic">🔍</div><h3>توضيح الوجوه</h3><p>فلتر حدة (Sharpening) بيبرز التفاصيل اللي ضاعت مع الزمن والطباعة القديمة.</p></div>
-    <div class="feat"><div class="ic">☀️</div><h3>إصلاح البهتان والأصفرار</h3><p>موازنة ألوان وتباين بترجع للصورة عمقها وبتشيل الاصفرار بتاع الورق القديم.</p></div>
+    <div class="feat"><div class="ic">🎨</div><h3>Natural colour</h3><p>Black-and-white and sepia turn into warm colours close to reality, with natural skin tones.</p></div>
+    <div class="feat"><div class="ic">🧹</div><h3>Scratch and dust removal</h3><p>Smart smoothing reduces spots, scratches and noise without wiping out facial features.</p></div>
+    <div class="feat"><div class="ic">🔍</div><h3>Face clarity</h3><p>A sharpening filter brings out the detail that time and old printing took away.</p></div>
+    <div class="feat"><div class="ic">☀️</div><h3>Fading and yellowing repair</h3><p>Colour and contrast balancing bring back the photo's depth and take away the yellowing of old paper.</p></div>
   </div>
 
-  <h2 class="section-title">الأسعار</h2>
-  <p class="section-sub">ابدأ مجانًا — وادفع بس لو عندك ألبوم كامل عايز ترممه</p>
+  <h2 class="section-title">Pricing</h2>
+  <p class="section-sub">Start free — pay only if you have a whole album you want restored</p>
   <div class="pricing">
     <div class="price">
-      <h3>مجاني</h3><div class="amount">0 ج.م <small>/ على طول</small></div>
-      <ul><li>5 صور شهريًا</li><li>ترميم + تلوين + توضيح كامل</li><li>تحميل بجودة جيدة</li><li>مقارنة قبل / بعد</li></ul>
-      <button class="btn btn-ghost" style="width:100%" onclick="document.getElementById('studio').scrollIntoView({behavior:'smooth'})">ابدأ مجانًا</button>
+      <h3>Free</h3><div class="amount">EGP 0 <small>/ forever</small></div>
+      <ul><li>5 photos a month</li><li>Full restore + colour + clarity</li><li>Download at good quality</li><li>Before / after comparison</li></ul>
+      <button class="btn btn-ghost" style="width:100%" onclick="document.getElementById('studio').scrollIntoView({behavior:'smooth'})">Start free</button>
     </div>
     <div class="price pop">
-      <h3>العائلة — برو</h3><div class="amount">49 ج.م <small>/ شهريًا</small></div>
-      <ul><li>صور بلا حدود</li><li>تحميل بأعلى جودة أصلية</li><li>ترميم ألبوم كامل دفعة واحدة (قريبًا)</li><li>أولوية في المعالجة + دعم</li></ul>
-      <button class="btn btn-primary" style="width:100%" id="proBtn">فعّل برو — 49 ج.م/شهر</button>
-      <p style="font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0">إلغاء في أي وقت • الدفع عند الإطلاق الرسمي</p>
+      <h3>Family — Pro</h3><div class="amount">EGP 49 <small>/ month</small></div>
+      <ul><li>Unlimited photos</li><li>Download at the highest original quality</li><li>Restore a whole album in one go (coming soon)</li><li>Priority processing + support</li></ul>
+      <button class="btn btn-primary" style="width:100%" id="proBtn">Activate Pro — EGP 49/month</button>
+      <p style="font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0">Cancel any time • Payment at the official launch</p>
     </div>
   </div>
 
-  <h2 class="section-title">أسئلة شائعة</h2>
+  <h2 class="section-title">Frequently asked questions</h2>
   <div class="faq">
-    <details><summary>هل صوري بتترفع على الإنترنت؟</summary><p>لا. كل المعالجة بتحصل جوّه متصفحك على جهازك باستخدام Canvas وتقنيات معالجة صور محلية. الصورة لا تغادر جهازك أبدًا، وده تقدر تتأكد منه بفصل الإنترنت بعد فتح الصفحة — هتشتغل عادي.</p></details>
-    <details><summary>التلوين بيطلع الألوان الحقيقية بالظبط؟</summary><p>التلوين هنا تقديري وذكي: بيبني الألوان على درجة الإضاءة وطبيعة الصور القديمة، وبيطلع نتيجة طبيعية ودافية. لون فستان معين مثلًا ممكن يختلف عن الحقيقي — لكن الصورة ككل بترجع حية وقريبة جدًا من شكلها الأصلي.</p></details>
-    <details><summary>الصورة ممزقة أو ناقص منها جزء — ينفع؟</summary><p>التمزقات الكبيرة والأجزاء الناقصة محتاجة إعادة بناء بالذكاء الاصطناعي التوليدي على سيرفر، ودي خطوة جاية في خطة برو. النسخة دي بتصلّح البهتان والخدوش والتشويش والألوان — وهي مشاكل 90% من الصور القديمة.</p></details>
-    <details><summary>إيه أكبر حجم صورة أقدر أرفعه؟</summary><p>أي حجم. لو الصورة أكبر من 1600 بكسل بيتم تصغير نسخة المعالجة تلقائيًا عشان السرعة، والتحميل بيطلع بأفضل جودة متاحة من المعالجة.</p></details>
+    <details><summary>Are my photos uploaded to the internet?</summary><p>No. All the processing happens inside your browser on your device, using Canvas and local image processing. The photo never leaves your device, and you can check that for yourself by turning off the internet after the page opens — it will still work.</p></details>
+    <details><summary>Does the colouring give the exact real colours?</summary><p>The colour here is estimated and smart: it builds colours from the light level and the nature of old photos, and gives a natural, warm result. The colour of one particular dress, for example, may differ from the real one — but the photo as a whole comes back alive and very close to how it originally looked.</p></details>
+    <details><summary>The photo is torn or a piece is missing — does that work?</summary><p>Big tears and missing pieces need generative AI reconstruction on a server, and that is a coming step in the Pro plan. This version fixes fading, scratches, noise and colour — the problems in 90% of old photos.</p></details>
+    <details><summary>What is the largest photo I can upload?</summary><p>Any size. If the photo is bigger than 1600 pixels, the working copy is scaled down automatically for speed, and the download gives the best quality available from the processing.</p></details>
   </div>
 
-  <footer>ترميم الصور القديمة — ذكريات عيلتك تستاهل تفضل عايشة 📸<br/>كل المعالجة تتم على جهازك • لا تُحفظ أي صورة</footer>
+  <footer>Old Photo Restoration — your family's memories deserve to stay alive 📸<br/>All processing happens on your device • No photo is stored</footer>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -333,16 +333,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 36px}
     img.onload=function(){
       originalImg=img; originalDataURL=src; if(name) fileName=name.replace(/\.[^.]+$/,'');
       document.getElementById('fileInfo').classList.add('show');
-      document.getElementById('fileInfoText').textContent=name||'صورة تجريبية';
+      document.getElementById('fileInfoText').textContent=name||'Sample photo';
       document.getElementById('fileSize').textContent=sizeText||(img.naturalWidth+' × '+img.naturalHeight);
       dropZone.style.display='none';
       editor.classList.add('show');
       drawBefore();
       processImage();
       setTimeout(function(){ syncAfterCanvasSize(); updateCompare(); },50);
-      toast('تم تحميل الصورة — الترميم اشتغل تلقائيًا ✨');
+      toast('Photo loaded — restoration ran automatically ✨');
     };
-    img.onerror=function(){ toast('الصورة دي مقدرناش نقراها — جرّب JPG أو PNG'); };
+    img.onerror=function(){ toast("We couldn't read that image — try JPG or PNG"); };
     img.src=src;
   }
   function drawBefore(){
@@ -358,7 +358,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 36px}
     if(!originalImg) return;
     var v=getVals();
     var progress=document.getElementById('progressBox');
-    progress.classList.add('show'); progress.textContent='⏳ جاري الترميم… بنظّف الخدوش ونلوّن ونوضّح';
+    progress.classList.add('show'); progress.textContent='⏳ Restoring… cleaning scratches, adding colour and sharpening';
     setTimeout(function(){
       var w=afterCanvas.width, h=afterCanvas.height;
       var tmp=document.createElement('canvas'); tmp.width=w; tmp.height=h;
@@ -444,7 +444,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 36px}
       var actx=afterCanvas.getContext('2d');
       actx.clearRect(0,0,w,h); actx.drawImage(work,0,0);
       syncAfterCanvasSize(); updateCompare();
-      progress.textContent='✅ خلص الترميم — اسحب المؤشر وقارن قبل وبعد';
+      progress.textContent='✅ Restoration done — drag the slider and compare before and after';
       setTimeout(function(){ progress.classList.remove('show'); },2600);
     },30);
   }
@@ -462,22 +462,22 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 36px}
     var f=e.dataTransfer.files && e.dataTransfer.files[0]; if(!f) return;
     var reader=new FileReader(); reader.onload=function(ev2){ loadImage(ev2.target.result,f.name,(f.size/1024).toFixed(0)+' KB'); }; reader.readAsDataURL(f);
   });
-  document.getElementById('tryDemoBtn').addEventListener('click',function(){ loadImage('assets/demo.webp','صورة عائلية — السبعينات (تجريبية)',''); });
+  document.getElementById('tryDemoBtn').addEventListener('click',function(){ loadImage('assets/demo.webp','Family photo — 1970s (sample)',''); });
 
   Object.keys(sliders).forEach(function(k){
     document.getElementById(sliders[k]).addEventListener('input',getVals);
     document.getElementById(sliders[k]).addEventListener('change',processImage);
   });
   document.getElementById('applyBtn').addEventListener('click',processImage);
-  document.getElementById('autoBtn').addEventListener('click',function(){ setVals(PRESETS.full); setActivePreset('full'); processImage(); toast('تم تطبيق الترميم التلقائي الكامل ✨'); });
+  document.getElementById('autoBtn').addEventListener('click',function(){ setVals(PRESETS.full); setActivePreset('full'); processImage(); toast('Full auto restore applied ✨'); });
   document.getElementById('resetBtn').addEventListener('click',function(){ setVals(PRESETS.full); setActivePreset('full'); processImage(); });
   document.getElementById('newPhotoBtn').addEventListener('click',function(){ editor.classList.remove('show'); dropZone.style.display='block'; fileInput.value=''; window.scrollTo({top:0,behavior:'smooth'}); });
   document.getElementById('downloadBtn').addEventListener('click',function(){
     if(!originalImg) return;
-    var a=document.createElement('a'); a.download=fileName+'-مرممة.png'; a.href=afterCanvas.toDataURL('image/png'); a.click();
-    toast('تم تحميل الصورة المُرممة ⬇️');
+    var a=document.createElement('a'); a.download=fileName+'-restored.png'; a.href=afterCanvas.toDataURL('image/png'); a.click();
+    toast('Restored photo downloaded ⬇️');
   });
-  document.getElementById('proBtn').addEventListener('click',function(){ toast('برو هيتفعّل مع الإطلاق الرسمي — لحد كده الترميم الكامل شغال مجانًا هنا 🎉'); });
+  document.getElementById('proBtn').addEventListener('click',function(){ toast('Pro switches on at the official launch — until then the full restoration is free here 🎉'); });
 
   function setActivePreset(name){
     document.querySelectorAll('.preset').forEach(function(el){ el.classList.toggle('active',el.dataset.preset===name); });
