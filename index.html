@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,"/>
 <title>Old Photo Restoration — Bring Your Memories Back to Life</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#faf7f2; --bg2:#f3ede3; --card:#ffffff; --card2:#fffaf2;
@@ -27,7 +27,7 @@ button{min-height:44px}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
 /* Hero */
-.hero{padding:28px 0 10px;text-align:center}
+.hero{padding:64px 0 10px;text-align:center}
 .badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent2);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}
 .hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(36px,6vw,58px);line-height:1.1;margin:16px 0 10px;font-weight:700}
 .hero h1 span{color:var(--accent)}
@@ -119,62 +119,76 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 36px}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .file-info{display:none;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:13px}
 .file-info.show{display:flex}
+/* Language switch */
+.lang-switch{position:fixed;top:14px;right:14px;z-index:60;display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 6px 18px rgba(60,40,10,.12)}
+.lang-switch:hover{border-color:var(--accent);color:var(--accent2)}
+html[dir="rtl"] .lang-switch{right:auto;left:14px}
+@media(max-width:600px){.lang-switch{top:10px;right:10px;padding:7px 12px}html[dir="rtl"] .lang-switch{right:auto;left:10px}}
+/* Arabic mode */
+html[dir="rtl"] .hero h1{font-family:'Amiri',serif}
+html[dir="rtl"] .preset{text-align:right}
+html[dir="rtl"] .controls{border-left:none;border-right:1px solid var(--line)}
+@media(max-width:820px){html[dir="rtl"] .controls{border-right:none}}
+html[dir="rtl"] .label-before{right:auto;left:12px}
+html[dir="rtl"] .label-after{left:auto;right:12px}
+html[dir="rtl"] .price.pop::before{content:"الأكثر اختيارًا"}
 </style>
 </head>
 <body>
+<button class="lang-switch" id="langBtn" type="button" aria-label="Switch to Arabic"><span aria-hidden="true">🌐</span><span id="langBtnLabel" data-i18n="langBtnLabel">العربية</span></button>
 <div class="wrap">
   <header class="hero">
-    <div class="badge">✦ Powered by computer vision — runs right on your device</div>
-    <h1>Your family's old photos<br/>deserve to <span>live again</span></h1>
-    <p>Upload any faded, black-and-white or scratched photo and in seconds it comes back clearer, cleaner and in colour — with no upload to a server. All the work happens on your own phone.</p>
+    <div class="badge" data-i18n="badge">✦ Powered by computer vision — runs right on your device</div>
+    <h1 data-i18n="h1">Your family's old photos<br/>deserve to <span>live again</span></h1>
+    <p data-i18n="heroP">Upload any faded, black-and-white or scratched photo and in seconds it comes back clearer, cleaner and in colour — with no upload to a server. All the work happens on your own phone.</p>
     <div class="hero-stats">
-      <div><b>4 tools</b><span>Restore + colour + sharpen + fix</span></div>
-      <div><b>Under 5 seconds</b><span>per photo</span></div>
-      <div><b>100% private</b><span>Your photo never leaves your device</span></div>
+      <div><b data-i18n="stat1b">4 tools</b><span data-i18n="stat1s">Restore + colour + sharpen + fix</span></div>
+      <div><b data-i18n="stat2b">Under 5 seconds</b><span data-i18n="stat2s">per photo</span></div>
+      <div><b data-i18n="stat3b">100% private</b><span data-i18n="stat3s">Your photo never leaves your device</span></div>
     </div>
   </header>
 
   <!-- STUDIO -->
   <section class="studio" id="studio">
     <div class="studio-head">
-      <div><h2>🎞️ Restoration studio</h2><p>Try the sample photo, or upload your own right away</p></div>
+      <div><h2 data-i18n="studioTitle">🎞️ Restoration studio</h2><p data-i18n="studioSub">Try the sample photo, or upload your own right away</p></div>
       <div class="pills">
-        <button class="pill active" data-mode="auto">Auto restore</button>
-        <button class="pill" data-mode="color">Colour only</button>
-        <button class="pill" data-mode="bw">Pure black &amp; white</button>
+        <button class="pill active" data-mode="auto" data-i18n="modeAuto">Auto restore</button>
+        <button class="pill" data-mode="color" data-i18n="modeColor">Colour only</button>
+        <button class="pill" data-mode="bw" data-i18n="modeBw">Pure black &amp; white</button>
       </div>
     </div>
 
     <div class="drop" id="dropZone">
       <div class="drop-icon">🖼️</div>
-      <h3>Drag your photo here, or pick it from your device</h3>
-      <p>JPG, PNG or WEBP — family photos, portraits, old wedding pictures, any photo you have</p>
+      <h3 data-i18n="dropTitle">Drag your photo here, or pick it from your device</h3>
+      <p data-i18n="dropFormats">JPG, PNG or WEBP — family photos, portraits, old wedding pictures, any photo you have</p>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-        <label class="btn btn-primary" for="fileInput" style="cursor:pointer">📂 Choose a photo</label>
-        <button class="btn btn-ghost" id="tryDemoBtn">Try the sample photo</button>
+        <label class="btn btn-primary" for="fileInput" style="cursor:pointer" data-i18n="chooseBtn">📂 Choose a photo</label>
+        <button class="btn btn-ghost" id="tryDemoBtn" data-i18n="demoBtn">Try the sample photo</button>
       </div>
       <input type="file" id="fileInput" accept="image/*" hidden>
-      <p style="margin-top:14px;font-size:12px">🔒 Your photo is processed on your device only — never uploaded, never stored anywhere</p>
+      <p style="margin-top:14px;font-size:12px" data-i18n="privacy">🔒 Your photo is processed on your device only — never uploaded, never stored anywhere</p>
     </div>
 
     <div class="editor" id="editor">
       <div class="canvas-area">
         <div class="compare" id="compareBox">
           <canvas id="beforeCanvas"></canvas>
-          <span class="label label-before">Before</span>
+          <span class="label label-before" data-i18n="labelBefore">Before</span>
           <div class="after-wrap" id="afterWrap">
             <canvas id="afterCanvas"></canvas>
           </div>
-          <span class="label label-after">After restoration</span>
+          <span class="label label-after" data-i18n="labelAfter">After restoration</span>
           <div class="divider" id="divider"><div class="divider-handle">↔</div></div>
-          <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="Before and after comparison">
+          <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="Before and after comparison" data-i18n-aria="compareAria">
         </div>
         <div class="canvas-actions">
-          <button class="btn btn-green" id="downloadBtn">⬇️ Download the restored photo</button>
-          <button class="btn btn-dark" id="autoBtn">✨ Full auto restore</button>
-          <button class="btn btn-ghost" id="newPhotoBtn">New photo</button>
+          <button class="btn btn-green" id="downloadBtn" data-i18n="downloadBtn">⬇️ Download the restored photo</button>
+          <button class="btn btn-dark" id="autoBtn" data-i18n="autoBtn">✨ Full auto restore</button>
+          <button class="btn btn-ghost" id="newPhotoBtn" data-i18n="newPhotoBtn">New photo</button>
         </div>
-        <p class="hint" style="margin-top:10px;text-align:center">Drag the slider in the middle to compare before and after • Downloads give you the photo at full quality</p>
+        <p class="hint" style="margin-top:10px;text-align:center" data-i18n="compareHint">Drag the slider in the middle to compare before and after • Downloads give you the photo at full quality</p>
       </div>
 
       <aside class="controls">
@@ -182,93 +196,93 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 36px}
         <div class="file-info" id="fileInfo"><span>📄</span><span id="fileInfoText" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><span id="fileSize"></span></div>
 
         <div class="preset-grid">
-          <button class="preset active" data-preset="full"><b>✨ Full restore</b><span>Fading + scratches + colour</span></button>
-          <button class="preset" data-preset="color"><b>🎨 Colour</b><span>For black-and-white and sepia</span></button>
-          <button class="preset" data-preset="sharp"><b>🔍 Face clarity</b><span>More sharpness and detail</span></button>
-          <button class="preset" data-preset="fade"><b>☀️ Fix fading</b><span>Brightness and contrast only</span></button>
+          <button class="preset active" data-preset="full" data-i18n="presetFull"><b>✨ Full restore</b><span>Fading + scratches + colour</span></button>
+          <button class="preset" data-preset="color" data-i18n="presetColor"><b>🎨 Colour</b><span>For black-and-white and sepia</span></button>
+          <button class="preset" data-preset="sharp" data-i18n="presetSharp"><b>🔍 Face clarity</b><span>More sharpness and detail</span></button>
+          <button class="preset" data-preset="fade" data-i18n="presetFade"><b>☀️ Fix fading</b><span>Brightness and contrast only</span></button>
         </div>
 
         <div class="control-group">
-          <label>Smart colouring <span id="vColor">65%</span></label>
+          <label><span data-i18n="lblColor">Smart colouring</span> <span id="vColor">65%</span></label>
           <input type="range" class="slider" id="sColor" min="0" max="100" value="65">
-          <p class="hint">Turns black-and-white and sepia into natural, warm colours</p>
+          <p class="hint" data-i18n="colorHint">Turns black-and-white and sepia into natural, warm colours</p>
         </div>
         <div class="control-group">
-          <label>Scratch and noise removal <span id="vDenoise">55%</span></label>
+          <label><span data-i18n="lblDenoise">Scratch and noise removal</span> <span id="vDenoise">55%</span></label>
           <input type="range" class="slider" id="sDenoise" min="0" max="100" value="55">
         </div>
         <div class="control-group">
-          <label>Clarity and sharpness <span id="vSharp">60%</span></label>
+          <label><span data-i18n="lblSharp">Clarity and sharpness</span> <span id="vSharp">60%</span></label>
           <input type="range" class="slider" id="sSharp" min="0" max="100" value="60">
         </div>
         <div class="control-group">
-          <label>Contrast <span id="vContrast">25%</span></label>
+          <label><span data-i18n="lblContrast">Contrast</span> <span id="vContrast">25%</span></label>
           <input type="range" class="slider" id="sContrast" min="-50" max="80" value="25">
         </div>
         <div class="control-group">
-          <label>Brightness <span id="vBright">8%</span></label>
+          <label><span data-i18n="lblBright">Brightness</span> <span id="vBright">8%</span></label>
           <input type="range" class="slider" id="sBright" min="-40" max="50" value="8">
         </div>
         <div class="control-group">
-          <label>Colour saturation <span id="vSat">30%</span></label>
+          <label><span data-i18n="lblSat">Colour saturation</span> <span id="vSat">30%</span></label>
           <input type="range" class="slider" id="sSat" min="-100" max="100" value="30">
         </div>
 
-        <button class="btn btn-primary" id="applyBtn" style="width:100%">Apply changes</button>
-        <button class="btn btn-ghost" id="resetBtn" style="width:100%;margin-top:8px">Back to default settings</button>
+        <button class="btn btn-primary" id="applyBtn" style="width:100%" data-i18n="applyBtn">Apply changes</button>
+        <button class="btn btn-ghost" id="resetBtn" style="width:100%;margin-top:8px" data-i18n="resetBtn">Back to default settings</button>
       </aside>
     </div>
   </section>
 
   <div class="steps">
-    <div class="step"><div class="step-num">1</div><h3>Upload the photo</h3><p>From your phone or computer — one photo, or try one after another.</p></div>
-    <div class="step"><div class="step-num">2</div><h3>The restoration happens on its own</h3><p>We fix the fading, clear the scratches, sharpen the faces, and add colour if the photo is black and white.</p></div>
-    <div class="step"><div class="step-num">3</div><h3>Compare, download and share</h3><p>Drag the comparison slider, adjust it yourself if you like, and download the result at full quality.</p></div>
+    <div class="step"><div class="step-num">1</div><h3 data-i18n="step1t">Upload the photo</h3><p data-i18n="step1p">From your phone or computer — one photo, or try one after another.</p></div>
+    <div class="step"><div class="step-num">2</div><h3 data-i18n="step2t">The restoration happens on its own</h3><p data-i18n="step2p">We fix the fading, clear the scratches, sharpen the faces, and add colour if the photo is black and white.</p></div>
+    <div class="step"><div class="step-num">3</div><h3 data-i18n="step3t">Compare, download and share</h3><p data-i18n="step3p">Drag the comparison slider, adjust it yourself if you like, and download the result at full quality.</p></div>
   </div>
 
   <section class="demo">
-    <img src="assets/demo.webp" alt="Old black-and-white family photo ready for restoration and colouring">
+    <img id="demoImg" src="assets/demo.webp" alt="Old black-and-white family photo ready for restoration and colouring" data-i18n-alt="demoAlt">
     <div>
-      <h2>Got a whole album in a drawer?</h2>
-      <p>Most families have dozens of faded photos from the seventies and eighties. One photo takes seconds here — start with the one that matters most, your grandparents' photo or your parents' wedding, and see the difference for yourself before you decide.</p>
-      <button class="btn btn-dark" onclick="document.getElementById('studio').scrollIntoView({behavior:'smooth'});document.getElementById('tryDemoBtn').click()">Start with this sample photo ↑</button>
+      <h2 data-i18n="demoTitle">Got a whole album in a drawer?</h2>
+      <p data-i18n="demoText">Most families have dozens of faded photos from the seventies and eighties. One photo takes seconds here — start with the one that matters most, your grandparents' photo or your parents' wedding, and see the difference for yourself before you decide.</p>
+      <button class="btn btn-dark" onclick="document.getElementById('studio').scrollIntoView({behavior:'smooth'});document.getElementById('tryDemoBtn').click()" data-i18n="demoStart">Start with this sample photo ↑</button>
     </div>
   </section>
 
-  <h2 class="section-title">What exactly gets fixed?</h2>
-  <p class="section-sub">Four problems that ruin every old photo — and each one has its own tool</p>
+  <h2 class="section-title" data-i18n="featTitle">What exactly gets fixed?</h2>
+  <p class="section-sub" data-i18n="featSub">Four problems that ruin every old photo — and each one has its own tool</p>
   <div class="features">
-    <div class="feat"><div class="ic">🎨</div><h3>Natural colour</h3><p>Black-and-white and sepia turn into warm colours close to reality, with natural skin tones.</p></div>
-    <div class="feat"><div class="ic">🧹</div><h3>Scratch and dust removal</h3><p>Smart smoothing reduces spots, scratches and noise without wiping out facial features.</p></div>
-    <div class="feat"><div class="ic">🔍</div><h3>Face clarity</h3><p>A sharpening filter brings out the detail that time and old printing took away.</p></div>
-    <div class="feat"><div class="ic">☀️</div><h3>Fading and yellowing repair</h3><p>Colour and contrast balancing bring back the photo's depth and take away the yellowing of old paper.</p></div>
+    <div class="feat"><div class="ic">🎨</div><h3 data-i18n="feat1t">Natural colour</h3><p data-i18n="feat1p">Black-and-white and sepia turn into warm colours close to reality, with natural skin tones.</p></div>
+    <div class="feat"><div class="ic">🧹</div><h3 data-i18n="feat2t">Scratch and dust removal</h3><p data-i18n="feat2p">Smart smoothing reduces spots, scratches and noise without wiping out facial features.</p></div>
+    <div class="feat"><div class="ic">🔍</div><h3 data-i18n="feat3t">Face clarity</h3><p data-i18n="feat3p">A sharpening filter brings out the detail that time and old printing took away.</p></div>
+    <div class="feat"><div class="ic">☀️</div><h3 data-i18n="feat4t">Fading and yellowing repair</h3><p data-i18n="feat4p">Colour and contrast balancing bring back the photo's depth and take away the yellowing of old paper.</p></div>
   </div>
 
-  <h2 class="section-title">Pricing</h2>
-  <p class="section-sub">Start free — pay only if you have a whole album you want restored</p>
+  <h2 class="section-title" data-i18n="priceTitle">Pricing</h2>
+  <p class="section-sub" data-i18n="priceSub">Start free — pay only if you have a whole album you want restored</p>
   <div class="pricing">
     <div class="price">
-      <h3>Free</h3><div class="amount">EGP 0 <small>/ forever</small></div>
-      <ul><li>5 photos a month</li><li>Full restore + colour + clarity</li><li>Download at good quality</li><li>Before / after comparison</li></ul>
-      <button class="btn btn-ghost" style="width:100%" onclick="document.getElementById('studio').scrollIntoView({behavior:'smooth'})">Start free</button>
+      <h3 data-i18n="freeName">Free</h3><div class="amount" data-i18n="freeAmount">EGP 0 <small>/ forever</small></div>
+      <ul data-i18n="freeList"><li>5 photos a month</li><li>Full restore + colour + clarity</li><li>Download at good quality</li><li>Before / after comparison</li></ul>
+      <button class="btn btn-ghost" style="width:100%" onclick="document.getElementById('studio').scrollIntoView({behavior:'smooth'})" data-i18n="freeBtn">Start free</button>
     </div>
     <div class="price pop">
-      <h3>Family — Pro</h3><div class="amount">EGP 49 <small>/ month</small></div>
-      <ul><li>Unlimited photos</li><li>Download at the highest original quality</li><li>Restore a whole album in one go (coming soon)</li><li>Priority processing + support</li></ul>
-      <button class="btn btn-primary" style="width:100%" id="proBtn">Activate Pro — EGP 49/month</button>
-      <p style="font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0">Cancel any time • Payment at the official launch</p>
+      <h3 data-i18n="proName">Family — Pro</h3><div class="amount" data-i18n="proAmount">EGP 49 <small>/ month</small></div>
+      <ul data-i18n="proList"><li>Unlimited photos</li><li>Download at the highest original quality</li><li>Restore a whole album in one go (coming soon)</li><li>Priority processing + support</li></ul>
+      <button class="btn btn-primary" style="width:100%" id="proBtn" data-i18n="proBtn">Activate Pro — EGP 49/month</button>
+      <p style="font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0" data-i18n="proNote">Cancel any time • Payment at the official launch</p>
     </div>
   </div>
 
-  <h2 class="section-title">Frequently asked questions</h2>
+  <h2 class="section-title" data-i18n="faqTitle">Frequently asked questions</h2>
   <div class="faq">
-    <details><summary>Are my photos uploaded to the internet?</summary><p>No. All the processing happens inside your browser on your device, using Canvas and local image processing. The photo never leaves your device, and you can check that for yourself by turning off the internet after the page opens — it will still work.</p></details>
-    <details><summary>Does the colouring give the exact real colours?</summary><p>The colour here is estimated and smart: it builds colours from the light level and the nature of old photos, and gives a natural, warm result. The colour of one particular dress, for example, may differ from the real one — but the photo as a whole comes back alive and very close to how it originally looked.</p></details>
-    <details><summary>The photo is torn or a piece is missing — does that work?</summary><p>Big tears and missing pieces need generative AI reconstruction on a server, and that is a coming step in the Pro plan. This version fixes fading, scratches, noise and colour — the problems in 90% of old photos.</p></details>
-    <details><summary>What is the largest photo I can upload?</summary><p>Any size. If the photo is bigger than 1600 pixels, the working copy is scaled down automatically for speed, and the download gives the best quality available from the processing.</p></details>
+    <details><summary data-i18n="faq1q">Are my photos uploaded to the internet?</summary><p data-i18n="faq1a">No. All the processing happens inside your browser on your device, using Canvas and local image processing. The photo never leaves your device, and you can check that for yourself by turning off the internet after the page opens — it will still work.</p></details>
+    <details><summary data-i18n="faq2q">Does the colouring give the exact real colours?</summary><p data-i18n="faq2a">The colour here is estimated and smart: it builds colours from the light level and the nature of old photos, and gives a natural, warm result. The colour of one particular dress, for example, may differ from the real one — but the photo as a whole comes back alive and very close to how it originally looked.</p></details>
+    <details><summary data-i18n="faq3q">The photo is torn or a piece is missing — does that work?</summary><p data-i18n="faq3a">Big tears and missing pieces need generative AI reconstruction on a server, and that is a coming step in the Pro plan. This version fixes fading, scratches, noise and colour — the problems in 90% of old photos.</p></details>
+    <details><summary data-i18n="faq4q">What is the largest photo I can upload?</summary><p data-i18n="faq4a">Any size. If the photo is bigger than 1600 pixels, the working copy is scaled down automatically for speed, and the download gives the best quality available from the processing.</p></details>
   </div>
 
-  <footer>Old Photo Restoration — your family's memories deserve to stay alive 📸<br/>All processing happens on your device • No photo is stored</footer>
+  <footer data-i18n="footer">Old Photo Restoration — your family's memories deserve to stay alive 📸<br/>All processing happens on your device • No photo is stored</footer>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -288,8 +302,15 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 36px}
   var originalDataURL=null;
   var fileName='restored-photo';
   var toastTimer=null;
+  var lang='en';
+  var toastKey=null;
+  var progressState=null;
+  var S={en:{"toastLoaded": "Photo loaded — restoration ran automatically ✨", "toastErr": "We couldn't read that image — try JPG or PNG", "toastAuto": "Full auto restore applied ✨", "toastDownloaded": "Restored photo downloaded ⬇️", "toastPro": "Pro switches on at the official launch — until then the full restoration is free here 🎉", "progressRestoring": "⏳ Restoring… cleaning scratches, adding colour and sharpening", "progressDone": "✅ Restoration done — drag the slider and compare before and after", "demoName": "Family photo — 1970s (sample)", "fileSample": "Sample photo", "downloadSuffix": "-restored"},ar:{"toastLoaded": "تم تحميل الصورة — الترميم اشتغل تلقائيًا ✨", "toastErr": "الصورة دي مقدرناش نقراها — جرّب JPG أو PNG", "toastAuto": "تم تطبيق الترميم التلقائي الكامل ✨", "toastDownloaded": "تم تحميل الصورة المُرممة ⬇️", "toastPro": "برو هيتفعّل مع الإطلاق الرسمي — لحد كده الترميم الكامل شغال مجانًا هنا 🎉", "progressRestoring": "⏳ جاري الترميم… بنظّف الخدوش ونلوّن ونوضّح", "progressDone": "✅ خلص الترميم — اسحب المؤشر وقارن قبل وبعد", "demoName": "صورة عائلية — السبعينات (تجريبية)", "fileSample": "صورة تجريبية", "downloadSuffix": "-مرممة"}};
+  var ARHTML={"docTitle": "ترميم الصور القديمة — رجّع ذكرياتك للحياة", "langBtnLabel": "English", "langBtnAria": "التبديل إلى الإنجليزية", "badge": "✦ مدعوم بتقنيات Computer Vision — يشتغل على جهازك مباشرة", "h1": "صور أهلك القديمة<br/>تستاهل ترجع <span>تعيش تاني</span>", "heroP": "ارفع أي صورة باهتة أو أبيض وأسود أو مخدوشة، وخلال ثواني هتلاقيها أوضح وأنضف وملوّنة — من غير ما ترفعها على سيرفر، كل الشغل بيحصل على موبايلك نفسه.", "stat1b": "4 أدوات", "stat1s": "ترميم + تلوين + توضيح + إصلاح", "stat2b": "أقل من 5 ثواني", "stat2s": "لكل صورة", "stat3b": "100% خصوصية", "stat3s": "الصورة لا تغادر جهازك", "studioTitle": "🎞️ استوديو الترميم", "studioSub": "جرّب بصورة تجريبية أو ارفع صورتك على طول", "modeAuto": "ترميم تلقائي", "modeColor": "تلوين فقط", "modeBw": "أبيض وأسود نقي", "dropTitle": "اسحب صورتك هنا أو اختارها من جهازك", "dropFormats": "JPG أو PNG أو WEBP — صور عائلية، بورتريه، صور أفراح قديمة، أي صورة عندك", "chooseBtn": "📂 اختار صورة", "demoBtn": "جرّب بالصورة التجريبية", "privacy": "🔒 صورتك بتتعالج على جهازك فقط — لا تُرفع ولا تُحفظ في أي مكان", "labelBefore": "قبل", "labelAfter": "بعد الترميم", "compareAria": "مقارنة قبل وبعد", "downloadBtn": "⬇️ حمّل الصورة المُرممة", "autoBtn": "✨ ترميم تلقائي كامل", "newPhotoBtn": "صورة جديدة", "compareHint": "اسحب المؤشر اللي في النص عشان تقارن قبل وبعد • التحميل بيطلع الصورة بجودتها الكاملة", "presetFull": "<b>✨ ترميم كامل</b><span>بهتان + خدوش + تلوين</span>", "presetColor": "<b>🎨 تلوين</b><span>للأبيض والأسود والسيبيا</span>", "presetSharp": "<b>🔍 توضيح الوجوه</b><span>حدة وتفاصيل أكتر</span>", "presetFade": "<b>☀️ إصلاح البهتان</b><span>إضاءة وتباين بس</span>", "lblColor": "التلوين الذكي", "lblDenoise": "إزالة الخدوش والضوضاء", "lblSharp": "الوضوح والحدة", "lblContrast": "التباين", "lblBright": "الإضاءة", "lblSat": "تشبّع الألوان", "colorHint": "بيحوّل الأبيض والأسود والسيبيا لألوان طبيعية دافية", "applyBtn": "تطبيق التعديلات", "resetBtn": "رجوع للإعدادات الأصلية", "step1t": "ارفع الصورة", "step1p": "من موبايلك أو الكمبيوتر — صورة واحدة أو جرّب واحدة ورا التانية.", "step2t": "الترميم بيحصل لوحده", "step2p": "بنصلّح البهتان، نمسح الخدوش، نوضّح الوجوه، ونلوّن لو الصورة أبيض وأسود.", "step3t": "قارن وحمّل وشارك", "step3p": "اسحب مؤشر المقارنة، عدّل بنفسك لو حابب، وحمّل النتيجة بجودة كاملة.", "demoAlt": "صورة عائلية قديمة بالأبيض والأسود جاهزة للترميم والتلوين", "demoTitle": "عندك ألبوم كامل في الدرج؟", "demoText": "معظم العائلات عندها عشرات الصور الباهتة من السبعينات والتمانينات. الصورة الواحدة بتاخد ثواني هنا — ابدأ بأهم صورة عندك، صورة جدك وجدتك أو فرح والديك، وشوف الفرق بنفسك قبل ما تقرر.", "demoStart": "ابدأ بصورتك التجريبية دي ↑", "featTitle": "إيه اللي بيتصلّح بالظبط؟", "featSub": "أربع مشاكل بتبوّظ كل صورة قديمة — وكل واحدة ليها أداة", "feat1t": "تلوين طبيعي", "feat1p": "الأبيض والأسود والسيبيا بيتحولوا لألوان دافية قريبة من الحقيقة، مع درجات بشرة طبيعية.", "feat2t": "إزالة الخدوش والغبار", "feat2p": "تنعيم ذكي بيقلل النقط والخدوش والتشويش من غير ما يمسح ملامح الوجوه.", "feat3t": "توضيح الوجوه", "feat3p": "فلتر حدة (Sharpening) بيبرز التفاصيل اللي ضاعت مع الزمن والطباعة القديمة.", "feat4t": "إصلاح البهتان والأصفرار", "feat4p": "موازنة ألوان وتباين بترجع للصورة عمقها وبتشيل الاصفرار بتاع الورق القديم.", "priceTitle": "الأسعار", "priceSub": "ابدأ مجانًا — وادفع بس لو عندك ألبوم كامل عايز ترممه", "freeName": "مجاني", "freeAmount": "0 ج.م <small>/ على طول</small>", "freeList": "<ul><li>5 صور شهريًا</li><li>ترميم + تلوين + توضيح كامل</li><li>تحميل بجودة جيدة</li><li>مقارنة قبل / بعد</li></ul>", "freeBtn": "ابدأ مجانًا", "proName": "العائلة — برو", "proAmount": "49 ج.م <small>/ شهريًا</small>", "proList": "<ul><li>صور بلا حدود</li><li>تحميل بأعلى جودة أصلية</li><li>ترميم ألبوم كامل دفعة واحدة (قريبًا)</li><li>أولوية في المعالجة + دعم</li></ul>", "proBtn": "فعّل برو — 49 ج.م/شهر", "proNote": "إلغاء في أي وقت • الدفع عند الإطلاق الرسمي", "faqTitle": "أسئلة شائعة", "faq1q": "هل صوري بتترفع على الإنترنت؟", "faq1a": "لا. كل المعالجة بتحصل جوّه متصفحك على جهازك باستخدام Canvas وتقنيات معالجة صور محلية. الصورة لا تغادر جهازك أبدًا، وده تقدر تتأكد منه بفصل الإنترنت بعد فتح الصفحة — هتشتغل عادي.", "faq2q": "التلوين بيطلع الألوان الحقيقية بالظبط؟", "faq2a": "التلوين هنا تقديري وذكي: بيبني الألوان على درجة الإضاءة وطبيعة الصور القديمة، وبيطلع نتيجة طبيعية ودافية. لون فستان معين مثلًا ممكن يختلف عن الحقيقي — لكن الصورة ككل بترجع حية وقريبة جدًا من شكلها الأصلي.", "faq3q": "الصورة ممزقة أو ناقص منها جزء — ينفع؟", "faq3a": "التمزقات الكبيرة والأجزاء الناقصة محتاجة إعادة بناء بالذكاء الاصطناعي التوليدي على سيرفر، ودي خطوة جاية في خطة برو. النسخة دي بتصلّح البهتان والخدوش والتشويش والألوان — وهي مشاكل 90% من الصور القديمة.", "faq4q": "إيه أكبر حجم صورة أقدر أرفعه؟", "faq4a": "أي حجم. لو الصورة أكبر من 1600 بكسل بيتم تصغير نسخة المعالجة تلقائيًا عشان السرعة، والتحميل بيطلع بأفضل جودة متاحة من المعالجة.", "footer": "ترميم الصور القديمة — ذكريات عيلتك تستاهل تفضل عايشة 📸<br/>كل المعالجة تتم على جهازك • لا تُحفظ أي صورة"};
+  var ENHTML={};
+  function t(k){ return (S[lang][k]!==undefined)?S[lang][k]:k; }
 
-  function toast(msg){ toastEl.textContent=msg; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){toastEl.classList.remove('show')},3200); }
+  function toast(key){ toastKey=key; toastEl.textContent=t(key); toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){toastEl.classList.remove('show'); toastKey=null;},3200); }
 
   // Sliders
   var sliders={ color:'sColor', denoise:'sDenoise', sharp:'sSharp', contrast:'sContrast', bright:'sBright', sat:'sSat' };
@@ -313,10 +334,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 36px}
   // Compare slider
   function updateCompare(){
     var p=parseInt(compareRange.value,10);
+    var rtl=(document.documentElement.getAttribute('dir')==='rtl');
     afterWrap.style.width=p+'%';
     afterWrap.style.overflow='hidden';
-    divider.style.right='auto';
-    divider.style.left='calc('+p+'% - 1px)';
+    afterWrap.style.left=rtl?'auto':'0';
+    afterWrap.style.right=rtl?'0':'auto';
+    divider.style.left=rtl?'auto':'calc('+p+'% - 1px)';
+    divider.style.right=rtl?'calc('+p+'% - 1px)':'auto';
   }
   // Fix after canvas sizing inside clipped wrap: canvas must be full compare width
   function syncAfterCanvasSize(){
@@ -333,16 +357,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 36px}
     img.onload=function(){
       originalImg=img; originalDataURL=src; if(name) fileName=name.replace(/\.[^.]+$/,'');
       document.getElementById('fileInfo').classList.add('show');
-      document.getElementById('fileInfoText').textContent=name||'Sample photo';
+      document.getElementById('fileInfoText').textContent=name||t('fileSample');
       document.getElementById('fileSize').textContent=sizeText||(img.naturalWidth+' × '+img.naturalHeight);
       dropZone.style.display='none';
       editor.classList.add('show');
       drawBefore();
       processImage();
       setTimeout(function(){ syncAfterCanvasSize(); updateCompare(); },50);
-      toast('Photo loaded — restoration ran automatically ✨');
+      toast('toastLoaded');
     };
-    img.onerror=function(){ toast("We couldn't read that image — try JPG or PNG"); };
+    img.onerror=function(){ toast('toastErr'); };
     img.src=src;
   }
   function drawBefore(){
@@ -358,7 +382,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 36px}
     if(!originalImg) return;
     var v=getVals();
     var progress=document.getElementById('progressBox');
-    progress.classList.add('show'); progress.textContent='⏳ Restoring… cleaning scratches, adding colour and sharpening';
+    progressState='restoring'; progress.classList.add('show'); progress.textContent=t('progressRestoring');
     setTimeout(function(){
       var w=afterCanvas.width, h=afterCanvas.height;
       var tmp=document.createElement('canvas'); tmp.width=w; tmp.height=h;
@@ -444,8 +468,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 36px}
       var actx=afterCanvas.getContext('2d');
       actx.clearRect(0,0,w,h); actx.drawImage(work,0,0);
       syncAfterCanvasSize(); updateCompare();
-      progress.textContent='✅ Restoration done — drag the slider and compare before and after';
-      setTimeout(function(){ progress.classList.remove('show'); },2600);
+      progressState='done'; progress.textContent=t('progressDone');
+      setTimeout(function(){ progress.classList.remove('show'); progressState=null; },2600);
     },30);
   }
 
@@ -462,22 +486,22 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 36px}
     var f=e.dataTransfer.files && e.dataTransfer.files[0]; if(!f) return;
     var reader=new FileReader(); reader.onload=function(ev2){ loadImage(ev2.target.result,f.name,(f.size/1024).toFixed(0)+' KB'); }; reader.readAsDataURL(f);
   });
-  document.getElementById('tryDemoBtn').addEventListener('click',function(){ loadImage('assets/demo.webp','Family photo — 1970s (sample)',''); });
+  document.getElementById('tryDemoBtn').addEventListener('click',function(){ loadImage('assets/demo.webp',t('demoName'),''); });
 
   Object.keys(sliders).forEach(function(k){
     document.getElementById(sliders[k]).addEventListener('input',getVals);
     document.getElementById(sliders[k]).addEventListener('change',processImage);
   });
   document.getElementById('applyBtn').addEventListener('click',processImage);
-  document.getElementById('autoBtn').addEventListener('click',function(){ setVals(PRESETS.full); setActivePreset('full'); processImage(); toast('Full auto restore applied ✨'); });
+  document.getElementById('autoBtn').addEventListener('click',function(){ setVals(PRESETS.full); setActivePreset('full'); processImage(); toast('toastAuto'); });
   document.getElementById('resetBtn').addEventListener('click',function(){ setVals(PRESETS.full); setActivePreset('full'); processImage(); });
   document.getElementById('newPhotoBtn').addEventListener('click',function(){ editor.classList.remove('show'); dropZone.style.display='block'; fileInput.value=''; window.scrollTo({top:0,behavior:'smooth'}); });
   document.getElementById('downloadBtn').addEventListener('click',function(){
     if(!originalImg) return;
-    var a=document.createElement('a'); a.download=fileName+'-restored.png'; a.href=afterCanvas.toDataURL('image/png'); a.click();
-    toast('Restored photo downloaded ⬇️');
+    var a=document.createElement('a'); a.download=fileName+t('downloadSuffix')+'.png'; a.href=afterCanvas.toDataURL('image/png'); a.click();
+    toast('toastDownloaded');
   });
-  document.getElementById('proBtn').addEventListener('click',function(){ toast('Pro switches on at the official launch — until then the full restoration is free here 🎉'); });
+  document.getElementById('proBtn').addEventListener('click',function(){ toast('toastPro'); });
 
   function setActivePreset(name){
     document.querySelectorAll('.preset').forEach(function(el){ el.classList.toggle('active',el.dataset.preset===name); });
@@ -496,6 +520,51 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 36px}
     });
   });
   window.addEventListener('resize',function(){ syncAfterCanvasSize(); updateCompare(); });
+
+  // ---- English / Arabic switch ----
+  var htmlEl=document.documentElement;
+  var langBtn=document.getElementById('langBtn');
+  var progressBox=document.getElementById('progressBox');
+  var demoImg=document.getElementById('demoImg');
+  function captureEnglish(){
+    document.querySelectorAll('[data-i18n]').forEach(function(el){ ENHTML[el.getAttribute('data-i18n')]=el.innerHTML; });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){ ENHTML[el.getAttribute('data-i18n-aria')]=el.getAttribute('aria-label'); });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){ ENHTML[el.getAttribute('data-i18n-alt')]=el.getAttribute('alt'); });
+    ENHTML.docTitle=document.title;
+    ENHTML.langBtnAria=langBtn.getAttribute('aria-label');
+  }
+  function applyLang(l){
+    lang=(l==='ar')?'ar':'en';
+    htmlEl.setAttribute('lang',lang);
+    htmlEl.setAttribute('dir',(lang==='ar')?'rtl':'ltr');
+    var dict=(lang==='ar')?ARHTML:ENHTML;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k=el.getAttribute('data-i18n');
+      if(dict[k]!==undefined){ el.innerHTML=dict[k]; }
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+      var k=el.getAttribute('data-i18n-aria');
+      if(dict[k]!==undefined){ el.setAttribute('aria-label',dict[k]); }
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){
+      var k=el.getAttribute('data-i18n-alt');
+      if(dict[k]!==undefined){ el.setAttribute('alt',dict[k]); }
+    });
+    document.title=dict.docTitle;
+    langBtn.setAttribute('aria-label',dict.langBtnAria);
+    if(progressState==='done'){ progressBox.textContent=t('progressDone'); }
+    else { progressBox.textContent=t('progressRestoring'); }
+    if(toastKey && toastEl.classList.contains('show')){ toastEl.textContent=t(toastKey); }
+    getVals();
+    if(editor.classList.contains('show')){ syncAfterCanvasSize(); }
+    updateCompare();
+    try{ localStorage.setItem('opr-lang',lang); }catch(e){}
+  }
+  captureEnglish();
+  langBtn.addEventListener('click',function(){ applyLang(lang==='en'?'ar':'en'); });
+  var savedLang='en';
+  try{ savedLang=localStorage.getItem('opr-lang')||'en'; }catch(e){}
+  applyLang(savedLang);
   getVals(); updateCompare();
 })();
 </script>
