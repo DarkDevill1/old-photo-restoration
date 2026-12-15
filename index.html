@@ -132,6 +132,7 @@ html[dir="rtl"] .controls{border-left:none;border-right:1px solid var(--line)}
 html[dir="rtl"] .label-before{right:auto;left:12px}
 html[dir="rtl"] .label-after{left:auto;right:12px}
 #fileInfoText,#fileSize{direction:ltr;unicode-bidi:plaintext}
+.toast{opacity:0;pointer-events:none}.toast.show{opacity:1;pointer-events:auto}
 @media(max-width:520px){.canvas-actions{flex-direction:column}.canvas-actions .btn{width:100%;min-width:0;border-radius:16px}}
 html[dir="rtl"] .price.pop::before{content:"الأكثر اختيارًا"}
 </style>
@@ -312,7 +313,7 @@ html[dir="rtl"] .price.pop::before{content:"الأكثر اختيارًا"}
   var ENHTML={};
   function t(k){ return (S[lang][k]!==undefined)?S[lang][k]:k; }
 
-  function toast(key){ toastKey=key; toastEl.textContent=t(key); toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){toastEl.classList.remove('show'); toastKey=null;},3200); }
+  function toast(key){ toastKey=key; toastEl.textContent=t(key); toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){toastEl.classList.remove('show'); toastKey=null; toastEl.textContent='';},3200); }
 
   // Sliders
   var sliders={ color:'sColor', denoise:'sDenoise', sharp:'sSharp', contrast:'sContrast', bright:'sBright', sat:'sSat' };
