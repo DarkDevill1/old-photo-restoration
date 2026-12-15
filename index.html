@@ -46,7 +46,6 @@ a{color:inherit}
 /* Dropzone */
 .drop{margin:18px;border:2px dashed #d8c7ae;border-radius:20px;background:var(--card2);padding:28px 18px;text-align:center;transition:.2s}
 .drop.drag{border-color:var(--accent);background:var(--accent-soft)}
-.drop-icon{width:64px;height:64px;border-radius:18px;background:var(--text);color:var(--bg);display:grid;place-items:center;font-size:28px;margin:0 auto 12px}
 .drop h3{margin:6px 0 4px;font-size:20px}
 .drop p{color:var(--muted);margin:0 0 16px;font-size:14px}
 .btn{border:none;cursor:pointer;border-radius:999px;padding:12px 22px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
@@ -101,7 +100,7 @@ input[type=range].slider{width:100%;accent-color:var(--accent);height:36px;curso
 @media(max-width:800px){.features{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.features{grid-template-columns:1fr}}
 .feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.feat .ic{font-size:24px;margin-bottom:8px}.feat h3{margin:0 0 4px;font-size:15px}.feat p{margin:0;color:var(--muted);font-size:13px}
+.feat h3{margin:0 0 4px;font-size:15px}.feat p{margin:0;color:var(--muted);font-size:13px}
 .pricing{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:0 auto}
 @media(max-width:640px){.pricing{grid-template-columns:1fr}}
 .price{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
@@ -138,10 +137,10 @@ html[dir="rtl"] .price.pop::before{content:"الأكثر اختيارًا"}
 </style>
 </head>
 <body>
-<button class="lang-switch" id="langBtn" type="button" aria-label="Switch to Arabic"><span aria-hidden="true">🌐</span><span id="langBtnLabel" data-i18n="langBtnLabel">العربية</span></button>
+<button class="lang-switch" id="langBtn" type="button" aria-label="Switch to Arabic"><span id="langBtnLabel" data-i18n="langBtnLabel">العربية</span></button>
 <div class="wrap">
   <header class="hero">
-    <div class="badge" data-i18n="badge">✦ Powered by computer vision — runs right on your device</div>
+    <div class="badge" data-i18n="badge">Powered by computer vision — runs right on your device</div>
     <h1 data-i18n="h1">Your family's old photos<br/>deserve to <span>live again</span></h1>
     <p data-i18n="heroP">Upload any faded, black-and-white or scratched photo and in seconds it comes back clearer, cleaner and in colour — with no upload to a server. All the work happens on your own phone.</p>
     <div class="hero-stats">
@@ -154,7 +153,7 @@ html[dir="rtl"] .price.pop::before{content:"الأكثر اختيارًا"}
   <!-- STUDIO -->
   <section class="studio" id="studio">
     <div class="studio-head">
-      <div><h2 data-i18n="studioTitle">🎞️ Restoration studio</h2><p data-i18n="studioSub">Try the sample photo, or upload your own right away</p></div>
+      <div><h2 data-i18n="studioTitle">Restoration studio</h2><p data-i18n="studioSub">Try the sample photo, or upload your own right away</p></div>
       <div class="pills">
         <button class="pill active" data-mode="auto" data-i18n="modeAuto">Auto restore</button>
         <button class="pill" data-mode="color" data-i18n="modeColor">Colour only</button>
@@ -163,15 +162,14 @@ html[dir="rtl"] .price.pop::before{content:"الأكثر اختيارًا"}
     </div>
 
     <div class="drop" id="dropZone">
-      <div class="drop-icon">🖼️</div>
       <h3 data-i18n="dropTitle">Drag your photo here, or pick it from your device</h3>
       <p data-i18n="dropFormats">JPG, PNG or WEBP — family photos, portraits, old wedding pictures, any photo you have</p>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-        <label class="btn btn-primary" for="fileInput" style="cursor:pointer" data-i18n="chooseBtn">📂 Choose a photo</label>
+        <label class="btn btn-primary" for="fileInput" style="cursor:pointer" data-i18n="chooseBtn">Choose a photo</label>
         <button class="btn btn-ghost" id="tryDemoBtn" data-i18n="demoBtn">Try the sample photo</button>
       </div>
       <input type="file" id="fileInput" accept="image/*" hidden>
-      <p style="margin-top:14px;font-size:12px" data-i18n="privacy">🔒 Your photo is processed on your device only — never uploaded, never stored anywhere</p>
+      <p style="margin-top:14px;font-size:12px" data-i18n="privacy">Your photo is processed on your device only — never uploaded, never stored anywhere</p>
     </div>
 
     <div class="editor" id="editor">
@@ -187,22 +185,22 @@ html[dir="rtl"] .price.pop::before{content:"الأكثر اختيارًا"}
           <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="Before and after comparison" data-i18n-aria="compareAria">
         </div>
         <div class="canvas-actions">
-          <button class="btn btn-green" id="downloadBtn" data-i18n="downloadBtn">⬇️ Download the restored photo</button>
-          <button class="btn btn-dark" id="autoBtn" data-i18n="autoBtn">✨ Full auto restore</button>
+          <button class="btn btn-green" id="downloadBtn" data-i18n="downloadBtn">Download the restored photo</button>
+          <button class="btn btn-dark" id="autoBtn" data-i18n="autoBtn">Full auto restore</button>
           <button class="btn btn-ghost" id="newPhotoBtn" data-i18n="newPhotoBtn">New photo</button>
         </div>
         <p class="hint" style="margin-top:10px;text-align:center" data-i18n="compareHint">Drag the slider in the middle to compare before and after • Downloads give you the photo at full quality</p>
       </div>
 
       <aside class="controls">
-        <div class="progress" id="progressBox">⏳ Restoring… cleaning scratches, adding colour and sharpening</div>
-        <div class="file-info" id="fileInfo"><span>📄</span><span id="fileInfoText" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><span id="fileSize"></span></div>
+        <div class="progress" id="progressBox">Restoring… cleaning scratches, adding colour and sharpening</div>
+        <div class="file-info" id="fileInfo"><span id="fileInfoText" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><span id="fileSize"></span></div>
 
         <div class="preset-grid">
-          <button class="preset active" data-preset="full" data-i18n="presetFull"><b>✨ Full restore</b><span>Fading + scratches + colour</span></button>
-          <button class="preset" data-preset="color" data-i18n="presetColor"><b>🎨 Colour</b><span>For black-and-white and sepia</span></button>
-          <button class="preset" data-preset="sharp" data-i18n="presetSharp"><b>🔍 Face clarity</b><span>More sharpness and detail</span></button>
-          <button class="preset" data-preset="fade" data-i18n="presetFade"><b>☀️ Fix fading</b><span>Brightness and contrast only</span></button>
+          <button class="preset active" data-preset="full" data-i18n="presetFull"><b>Full restore</b><span>Fading + scratches + colour</span></button>
+          <button class="preset" data-preset="color" data-i18n="presetColor"><b>Colour</b><span>For black-and-white and sepia</span></button>
+          <button class="preset" data-preset="sharp" data-i18n="presetSharp"><b>Face clarity</b><span>More sharpness and detail</span></button>
+          <button class="preset" data-preset="fade" data-i18n="presetFade"><b>Fix fading</b><span>Brightness and contrast only</span></button>
         </div>
 
         <div class="control-group">
@@ -255,10 +253,10 @@ html[dir="rtl"] .price.pop::before{content:"الأكثر اختيارًا"}
   <h2 class="section-title" data-i18n="featTitle">What exactly gets fixed?</h2>
   <p class="section-sub" data-i18n="featSub">Four problems that ruin every old photo — and each one has its own tool</p>
   <div class="features">
-    <div class="feat"><div class="ic">🎨</div><h3 data-i18n="feat1t">Natural colour</h3><p data-i18n="feat1p">Black-and-white and sepia turn into warm colours close to reality, with natural skin tones.</p></div>
-    <div class="feat"><div class="ic">🧹</div><h3 data-i18n="feat2t">Scratch and dust removal</h3><p data-i18n="feat2p">Smart smoothing reduces spots, scratches and noise without wiping out facial features.</p></div>
-    <div class="feat"><div class="ic">🔍</div><h3 data-i18n="feat3t">Face clarity</h3><p data-i18n="feat3p">A sharpening filter brings out the detail that time and old printing took away.</p></div>
-    <div class="feat"><div class="ic">☀️</div><h3 data-i18n="feat4t">Fading and yellowing repair</h3><p data-i18n="feat4p">Colour and contrast balancing bring back the photo's depth and take away the yellowing of old paper.</p></div>
+    <div class="feat"><h3 data-i18n="feat1t">Natural colour</h3><p data-i18n="feat1p">Black-and-white and sepia turn into warm colours close to reality, with natural skin tones.</p></div>
+    <div class="feat"><h3 data-i18n="feat2t">Scratch and dust removal</h3><p data-i18n="feat2p">Smart smoothing reduces spots, scratches and noise without wiping out facial features.</p></div>
+    <div class="feat"><h3 data-i18n="feat3t">Face clarity</h3><p data-i18n="feat3p">A sharpening filter brings out the detail that time and old printing took away.</p></div>
+    <div class="feat"><h3 data-i18n="feat4t">Fading and yellowing repair</h3><p data-i18n="feat4p">Colour and contrast balancing bring back the photo's depth and take away the yellowing of old paper.</p></div>
   </div>
 
   <h2 class="section-title" data-i18n="priceTitle">Pricing</h2>
@@ -285,7 +283,7 @@ html[dir="rtl"] .price.pop::before{content:"الأكثر اختيارًا"}
     <details><summary data-i18n="faq4q">What is the largest photo I can upload?</summary><p data-i18n="faq4a">Any size. If the photo is bigger than 1600 pixels, the working copy is scaled down automatically for speed, and the download gives the best quality available from the processing.</p></details>
   </div>
 
-  <footer data-i18n="footer">Old Photo Restoration — your family's memories deserve to stay alive 📸<br/>All processing happens on your device • No photo is stored</footer>
+  <footer data-i18n="footer">Old Photo Restoration — your family's memories deserve to stay alive<br/>All processing happens on your device • No photo is stored</footer>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -308,8 +306,8 @@ html[dir="rtl"] .price.pop::before{content:"الأكثر اختيارًا"}
   var lang='en';
   var toastKey=null;
   var progressState=null;
-  var S={en:{"toastLoaded": "Photo loaded — restoration ran automatically ✨", "toastErr": "We couldn't read that image — try JPG or PNG", "toastAuto": "Full auto restore applied ✨", "toastDownloaded": "Restored photo downloaded ⬇️", "toastPro": "Pro switches on at the official launch — until then the full restoration is free here 🎉", "progressRestoring": "⏳ Restoring… cleaning scratches, adding colour and sharpening", "progressDone": "✅ Restoration done — drag the slider and compare before and after", "demoName": "Family photo — 1970s (sample)", "fileSample": "Sample photo", "downloadSuffix": "-restored"},ar:{"toastLoaded": "تم تحميل الصورة — الترميم اشتغل تلقائيًا ✨", "toastErr": "الصورة دي مقدرناش نقراها — جرّب JPG أو PNG", "toastAuto": "تم تطبيق الترميم التلقائي الكامل ✨", "toastDownloaded": "تم تحميل الصورة المُرممة ⬇️", "toastPro": "برو هيتفعّل مع الإطلاق الرسمي — لحد كده الترميم الكامل شغال مجانًا هنا 🎉", "progressRestoring": "⏳ جاري الترميم… بنظّف الخدوش ونلوّن ونوضّح", "progressDone": "✅ خلص الترميم — اسحب المؤشر وقارن قبل وبعد", "demoName": "صورة عائلية — السبعينات (تجريبية)", "fileSample": "صورة تجريبية", "downloadSuffix": "-مرممة"}};
-  var ARHTML={"docTitle": "ترميم الصور القديمة — رجّع ذكرياتك للحياة", "langBtnLabel": "English", "langBtnAria": "التبديل إلى الإنجليزية", "badge": "✦ مدعوم بتقنيات Computer Vision — يشتغل على جهازك مباشرة", "h1": "صور أهلك القديمة<br/>تستاهل ترجع <span>تعيش تاني</span>", "heroP": "ارفع أي صورة باهتة أو أبيض وأسود أو مخدوشة، وخلال ثواني هتلاقيها أوضح وأنضف وملوّنة — من غير ما ترفعها على سيرفر، كل الشغل بيحصل على موبايلك نفسه.", "stat1b": "4 أدوات", "stat1s": "ترميم + تلوين + توضيح + إصلاح", "stat2b": "أقل من 5 ثواني", "stat2s": "لكل صورة", "stat3b": "100% خصوصية", "stat3s": "الصورة لا تغادر جهازك", "studioTitle": "🎞️ استوديو الترميم", "studioSub": "جرّب بصورة تجريبية أو ارفع صورتك على طول", "modeAuto": "ترميم تلقائي", "modeColor": "تلوين فقط", "modeBw": "أبيض وأسود نقي", "dropTitle": "اسحب صورتك هنا أو اختارها من جهازك", "dropFormats": "JPG أو PNG أو WEBP — صور عائلية، بورتريه، صور أفراح قديمة، أي صورة عندك", "chooseBtn": "📂 اختار صورة", "demoBtn": "جرّب بالصورة التجريبية", "privacy": "🔒 صورتك بتتعالج على جهازك فقط — لا تُرفع ولا تُحفظ في أي مكان", "labelBefore": "قبل", "labelAfter": "بعد الترميم", "compareAria": "مقارنة قبل وبعد", "downloadBtn": "⬇️ حمّل الصورة المُرممة", "autoBtn": "✨ ترميم تلقائي كامل", "newPhotoBtn": "صورة جديدة", "compareHint": "اسحب المؤشر اللي في النص عشان تقارن قبل وبعد • التحميل بيطلع الصورة بجودتها الكاملة", "presetFull": "<b>✨ ترميم كامل</b><span>بهتان + خدوش + تلوين</span>", "presetColor": "<b>🎨 تلوين</b><span>للأبيض والأسود والسيبيا</span>", "presetSharp": "<b>🔍 توضيح الوجوه</b><span>حدة وتفاصيل أكتر</span>", "presetFade": "<b>☀️ إصلاح البهتان</b><span>إضاءة وتباين بس</span>", "lblColor": "التلوين الذكي", "lblDenoise": "إزالة الخدوش والضوضاء", "lblSharp": "الوضوح والحدة", "lblContrast": "التباين", "lblBright": "الإضاءة", "lblSat": "تشبّع الألوان", "colorHint": "بيحوّل الأبيض والأسود والسيبيا لألوان طبيعية دافية", "applyBtn": "تطبيق التعديلات", "resetBtn": "رجوع للإعدادات الأصلية", "step1t": "ارفع الصورة", "step1p": "من موبايلك أو الكمبيوتر — صورة واحدة أو جرّب واحدة ورا التانية.", "step2t": "الترميم بيحصل لوحده", "step2p": "بنصلّح البهتان، نمسح الخدوش، نوضّح الوجوه، ونلوّن لو الصورة أبيض وأسود.", "step3t": "قارن وحمّل وشارك", "step3p": "اسحب مؤشر المقارنة، عدّل بنفسك لو حابب، وحمّل النتيجة بجودة كاملة.", "demoAlt": "صورة عائلية قديمة بالأبيض والأسود جاهزة للترميم والتلوين", "demoTitle": "عندك ألبوم كامل في الدرج؟", "demoText": "معظم العائلات عندها عشرات الصور الباهتة من السبعينات والتمانينات. الصورة الواحدة بتاخد ثواني هنا — ابدأ بأهم صورة عندك، صورة جدك وجدتك أو فرح والديك، وشوف الفرق بنفسك قبل ما تقرر.", "demoStart": "ابدأ بصورتك التجريبية دي ↑", "featTitle": "إيه اللي بيتصلّح بالظبط؟", "featSub": "أربع مشاكل بتبوّظ كل صورة قديمة — وكل واحدة ليها أداة", "feat1t": "تلوين طبيعي", "feat1p": "الأبيض والأسود والسيبيا بيتحولوا لألوان دافية قريبة من الحقيقة، مع درجات بشرة طبيعية.", "feat2t": "إزالة الخدوش والغبار", "feat2p": "تنعيم ذكي بيقلل النقط والخدوش والتشويش من غير ما يمسح ملامح الوجوه.", "feat3t": "توضيح الوجوه", "feat3p": "فلتر حدة (Sharpening) بيبرز التفاصيل اللي ضاعت مع الزمن والطباعة القديمة.", "feat4t": "إصلاح البهتان والأصفرار", "feat4p": "موازنة ألوان وتباين بترجع للصورة عمقها وبتشيل الاصفرار بتاع الورق القديم.", "priceTitle": "الأسعار", "priceSub": "ابدأ مجانًا — وادفع بس لو عندك ألبوم كامل عايز ترممه", "freeName": "مجاني", "freeAmount": "0 ج.م <small>/ على طول</small>", "freeList": "<ul><li>5 صور شهريًا</li><li>ترميم + تلوين + توضيح كامل</li><li>تحميل بجودة جيدة</li><li>مقارنة قبل / بعد</li></ul>", "freeBtn": "ابدأ مجانًا", "proName": "العائلة — برو", "proAmount": "49 ج.م <small>/ شهريًا</small>", "proList": "<ul><li>صور بلا حدود</li><li>تحميل بأعلى جودة أصلية</li><li>ترميم ألبوم كامل دفعة واحدة (قريبًا)</li><li>أولوية في المعالجة + دعم</li></ul>", "proBtn": "فعّل برو — 49 ج.م/شهر", "proNote": "إلغاء في أي وقت • الدفع عند الإطلاق الرسمي", "faqTitle": "أسئلة شائعة", "faq1q": "هل صوري بتترفع على الإنترنت؟", "faq1a": "لا. كل المعالجة بتحصل جوّه متصفحك على جهازك باستخدام Canvas وتقنيات معالجة صور محلية. الصورة لا تغادر جهازك أبدًا، وده تقدر تتأكد منه بفصل الإنترنت بعد فتح الصفحة — هتشتغل عادي.", "faq2q": "التلوين بيطلع الألوان الحقيقية بالظبط؟", "faq2a": "التلوين هنا تقديري وذكي: بيبني الألوان على درجة الإضاءة وطبيعة الصور القديمة، وبيطلع نتيجة طبيعية ودافية. لون فستان معين مثلًا ممكن يختلف عن الحقيقي — لكن الصورة ككل بترجع حية وقريبة جدًا من شكلها الأصلي.", "faq3q": "الصورة ممزقة أو ناقص منها جزء — ينفع؟", "faq3a": "التمزقات الكبيرة والأجزاء الناقصة محتاجة إعادة بناء بالذكاء الاصطناعي التوليدي على سيرفر، ودي خطوة جاية في خطة برو. النسخة دي بتصلّح البهتان والخدوش والتشويش والألوان — وهي مشاكل 90% من الصور القديمة.", "faq4q": "إيه أكبر حجم صورة أقدر أرفعه؟", "faq4a": "أي حجم. لو الصورة أكبر من 1600 بكسل بيتم تصغير نسخة المعالجة تلقائيًا عشان السرعة، والتحميل بيطلع بأفضل جودة متاحة من المعالجة.", "footer": "ترميم الصور القديمة — ذكريات عيلتك تستاهل تفضل عايشة 📸<br/>كل المعالجة تتم على جهازك • لا تُحفظ أي صورة"};
+  var S={en:{"toastLoaded": "Photo loaded — restoration ran automatically", "toastErr": "We couldn't read that image — try JPG or PNG", "toastAuto": "Full auto restore applied", "toastDownloaded": "Restored photo downloaded", "toastPro": "Pro switches on at the official launch — until then the full restoration is free here", "progressRestoring": "Restoring… cleaning scratches, adding colour and sharpening", "progressDone": "Restoration done — drag the slider and compare before and after", "demoName": "Family photo — 1970s (sample)", "fileSample": "Sample photo", "downloadSuffix": "-restored"},ar:{"toastLoaded": "تم تحميل الصورة — الترميم اشتغل تلقائيًا", "toastErr": "الصورة دي مقدرناش نقراها — جرّب JPG أو PNG", "toastAuto": "تم تطبيق الترميم التلقائي الكامل", "toastDownloaded": "تم تحميل الصورة المُرممة", "toastPro": "برو هيتفعّل مع الإطلاق الرسمي — لحد كده الترميم الكامل شغال مجانًا هنا", "progressRestoring": "جاري الترميم… بنظّف الخدوش ونلوّن ونوضّح", "progressDone": "خلص الترميم — اسحب المؤشر وقارن قبل وبعد", "demoName": "صورة عائلية — السبعينات (تجريبية)", "fileSample": "صورة تجريبية", "downloadSuffix": "-مرممة"}};
+  var ARHTML={"docTitle": "ترميم الصور القديمة — رجّع ذكرياتك للحياة", "langBtnLabel": "English", "langBtnAria": "التبديل إلى الإنجليزية", "badge": "مدعوم بتقنيات Computer Vision — يشتغل على جهازك مباشرة", "h1": "صور أهلك القديمة<br/>تستاهل ترجع <span>تعيش تاني</span>", "heroP": "ارفع أي صورة باهتة أو أبيض وأسود أو مخدوشة، وخلال ثواني هتلاقيها أوضح وأنضف وملوّنة — من غير ما ترفعها على سيرفر، كل الشغل بيحصل على موبايلك نفسه.", "stat1b": "4 أدوات", "stat1s": "ترميم + تلوين + توضيح + إصلاح", "stat2b": "أقل من 5 ثواني", "stat2s": "لكل صورة", "stat3b": "100% خصوصية", "stat3s": "الصورة لا تغادر جهازك", "studioTitle": "استوديو الترميم", "studioSub": "جرّب بصورة تجريبية أو ارفع صورتك على طول", "modeAuto": "ترميم تلقائي", "modeColor": "تلوين فقط", "modeBw": "أبيض وأسود نقي", "dropTitle": "اسحب صورتك هنا أو اختارها من جهازك", "dropFormats": "JPG أو PNG أو WEBP — صور عائلية، بورتريه، صور أفراح قديمة، أي صورة عندك", "chooseBtn": "اختار صورة", "demoBtn": "جرّب بالصورة التجريبية", "privacy": "صورتك بتتعالج على جهازك فقط — لا تُرفع ولا تُحفظ في أي مكان", "labelBefore": "قبل", "labelAfter": "بعد الترميم", "compareAria": "مقارنة قبل وبعد", "downloadBtn": "حمّل الصورة المُرممة", "autoBtn": "ترميم تلقائي كامل", "newPhotoBtn": "صورة جديدة", "compareHint": "اسحب المؤشر اللي في النص عشان تقارن قبل وبعد • التحميل بيطلع الصورة بجودتها الكاملة", "presetFull": "<b>ترميم كامل</b><span>بهتان + خدوش + تلوين</span>", "presetColor": "<b>تلوين</b><span>للأبيض والأسود والسيبيا</span>", "presetSharp": "<b>توضيح الوجوه</b><span>حدة وتفاصيل أكتر</span>", "presetFade": "<b>إصلاح البهتان</b><span>إضاءة وتباين بس</span>", "lblColor": "التلوين الذكي", "lblDenoise": "إزالة الخدوش والضوضاء", "lblSharp": "الوضوح والحدة", "lblContrast": "التباين", "lblBright": "الإضاءة", "lblSat": "تشبّع الألوان", "colorHint": "بيحوّل الأبيض والأسود والسيبيا لألوان طبيعية دافية", "applyBtn": "تطبيق التعديلات", "resetBtn": "رجوع للإعدادات الأصلية", "step1t": "ارفع الصورة", "step1p": "من موبايلك أو الكمبيوتر — صورة واحدة أو جرّب واحدة ورا التانية.", "step2t": "الترميم بيحصل لوحده", "step2p": "بنصلّح البهتان، نمسح الخدوش، نوضّح الوجوه، ونلوّن لو الصورة أبيض وأسود.", "step3t": "قارن وحمّل وشارك", "step3p": "اسحب مؤشر المقارنة، عدّل بنفسك لو حابب، وحمّل النتيجة بجودة كاملة.", "demoAlt": "صورة عائلية قديمة بالأبيض والأسود جاهزة للترميم والتلوين", "demoTitle": "عندك ألبوم كامل في الدرج؟", "demoText": "معظم العائلات عندها عشرات الصور الباهتة من السبعينات والتمانينات. الصورة الواحدة بتاخد ثواني هنا — ابدأ بأهم صورة عندك، صورة جدك وجدتك أو فرح والديك، وشوف الفرق بنفسك قبل ما تقرر.", "demoStart": "ابدأ بصورتك التجريبية دي ↑", "featTitle": "إيه اللي بيتصلّح بالظبط؟", "featSub": "أربع مشاكل بتبوّظ كل صورة قديمة — وكل واحدة ليها أداة", "feat1t": "تلوين طبيعي", "feat1p": "الأبيض والأسود والسيبيا بيتحولوا لألوان دافية قريبة من الحقيقة، مع درجات بشرة طبيعية.", "feat2t": "إزالة الخدوش والغبار", "feat2p": "تنعيم ذكي بيقلل النقط والخدوش والتشويش من غير ما يمسح ملامح الوجوه.", "feat3t": "توضيح الوجوه", "feat3p": "فلتر حدة (Sharpening) بيبرز التفاصيل اللي ضاعت مع الزمن والطباعة القديمة.", "feat4t": "إصلاح البهتان والأصفرار", "feat4p": "موازنة ألوان وتباين بترجع للصورة عمقها وبتشيل الاصفرار بتاع الورق القديم.", "priceTitle": "الأسعار", "priceSub": "ابدأ مجانًا — وادفع بس لو عندك ألبوم كامل عايز ترممه", "freeName": "مجاني", "freeAmount": "0 ج.م <small>/ على طول</small>", "freeList": "<ul><li>5 صور شهريًا</li><li>ترميم + تلوين + توضيح كامل</li><li>تحميل بجودة جيدة</li><li>مقارنة قبل / بعد</li></ul>", "freeBtn": "ابدأ مجانًا", "proName": "العائلة — برو", "proAmount": "49 ج.م <small>/ شهريًا</small>", "proList": "<ul><li>صور بلا حدود</li><li>تحميل بأعلى جودة أصلية</li><li>ترميم ألبوم كامل دفعة واحدة (قريبًا)</li><li>أولوية في المعالجة + دعم</li></ul>", "proBtn": "فعّل برو — 49 ج.م/شهر", "proNote": "إلغاء في أي وقت • الدفع عند الإطلاق الرسمي", "faqTitle": "أسئلة شائعة", "faq1q": "هل صوري بتترفع على الإنترنت؟", "faq1a": "لا. كل المعالجة بتحصل جوّه متصفحك على جهازك باستخدام Canvas وتقنيات معالجة صور محلية. الصورة لا تغادر جهازك أبدًا، وده تقدر تتأكد منه بفصل الإنترنت بعد فتح الصفحة — هتشتغل عادي.", "faq2q": "التلوين بيطلع الألوان الحقيقية بالظبط؟", "faq2a": "التلوين هنا تقديري وذكي: بيبني الألوان على درجة الإضاءة وطبيعة الصور القديمة، وبيطلع نتيجة طبيعية ودافية. لون فستان معين مثلًا ممكن يختلف عن الحقيقي — لكن الصورة ككل بترجع حية وقريبة جدًا من شكلها الأصلي.", "faq3q": "الصورة ممزقة أو ناقص منها جزء — ينفع؟", "faq3a": "التمزقات الكبيرة والأجزاء الناقصة محتاجة إعادة بناء بالذكاء الاصطناعي التوليدي على سيرفر، ودي خطوة جاية في خطة برو. النسخة دي بتصلّح البهتان والخدوش والتشويش والألوان — وهي مشاكل 90% من الصور القديمة.", "faq4q": "إيه أكبر حجم صورة أقدر أرفعه؟", "faq4a": "أي حجم. لو الصورة أكبر من 1600 بكسل بيتم تصغير نسخة المعالجة تلقائيًا عشان السرعة، والتحميل بيطلع بأفضل جودة متاحة من المعالجة.", "footer": "ترميم الصور القديمة — ذكريات عيلتك تستاهل تفضل عايشة<br/>كل المعالجة تتم على جهازك • لا تُحفظ أي صورة"};
   var ENHTML={};
   function t(k){ return (S[lang][k]!==undefined)?S[lang][k]:k; }
 
