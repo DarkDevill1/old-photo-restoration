@@ -432,10 +432,10 @@ html[dir="rtl"] .price.pop::before{content:"الأكثر اختيارًا"}
           var grayness=1-Math.min(1,(Math.abs(r-g)+Math.abs(g-b)+Math.abs(r-b))/90); // 1 = fully gray/sepia-ish
           var amt=colorAmt*(0.35+0.65*grayness);
           // Colorize mapping: warm skin-like midtones, cool shadows, warm highlights
-          var t=L/255;
+          var lum=L/255;
           var cr,cg,cb;
-          if(t<0.5){ var k=t/0.5; cr=58+(196-58)*k; cg=64+(168-64)*k; cb=92+(132-92)*k; }
-          else { var k2=(t-0.5)/0.5; cr=196+(248-196)*k2; cg=168+(232-168)*k2; cb=132+(198-132)*k2; }
+          if(lum<0.5){ var k=lum/0.5; cr=58+(196-58)*k; cg=64+(168-64)*k; cb=92+(132-92)*k; }
+          else { var k2=(lum-0.5)/0.5; cr=196+(248-196)*k2; cg=168+(232-168)*k2; cb=132+(198-132)*k2; }
           // Preserve luminance detail: scale color by L
           var cl=(0.299*cr+0.587*cg+0.114*cb)||1; var s=L/cl;
           cr*=s; cg*=s; cb*=s;
